@@ -82,9 +82,9 @@ namespace Utilities
         {
             return enumValue.GetType()
                             .GetMember(enumValue.ToString())
-                            .First()
-                            .GetCustomAttribute<DisplayAttribute>()
-                            .GetName();
+                            .FirstOrDefault()
+                            ?.GetCustomAttribute<DisplayAttribute>()
+                            ?.GetName() ?? enumValue.ToString();
         }
     }
 }

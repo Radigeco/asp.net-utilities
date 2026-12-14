@@ -23,6 +23,9 @@ namespace Utilities
                 new char[] { },
                 StringSplitOptions.RemoveEmptyEntries);
 
+            if (words.Length == 0)
+                return string.Empty;
+
             // Combine the words.
             string camelCasedSentence = words[0].ToLower();
             for (int i = 1; i < words.Length; i++)
@@ -37,7 +40,7 @@ namespace Utilities
 
         public static byte[] ToByteArray(this string str)
         {
-            return System.Text.Encoding.ASCII.GetBytes(str);
+            return System.Text.Encoding.UTF8.GetBytes(str);
         }
     }
 }

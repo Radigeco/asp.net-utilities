@@ -15,6 +15,9 @@ namespace Utilities
         /// <returns></returns>
         public static string FixLength(string message)
         {
+            if (string.IsNullOrEmpty(message))
+                return message;
+
             int mod4 = message.Length % 4;
             if (mod4 > 0)
             {
@@ -32,8 +35,7 @@ namespace Utilities
         {
             message = FixLength(message);
             byte[] data = Convert.FromBase64String(message);
-            string decodedMessage = Encoding.UTF8.GetString(data).ToLower();
-            return decodedMessage;
+            return Encoding.UTF8.GetString(data);
         }
 
         /// <summary>

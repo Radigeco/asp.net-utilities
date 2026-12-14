@@ -24,7 +24,7 @@ namespace Utilities
                 throw new ArgumentException("T must be an enumerated type");
             }
 
-            var enumValues = Enum.GetValues(typeof(T)).OfType<Enum>().Select(e => new { Id = Convert.ToByte(e), Name = GetDescription(e) });
+            var enumValues = Enum.GetValues(typeof(T)).OfType<Enum>().Select(e => new { Id = Convert.ToInt32(e), Name = GetDescription(e) });
 
             var a = enumValues.FirstOrDefault(x => x.Id == value);
             var name = a != null ? (String.IsNullOrEmpty(a.Name) ? String.Empty : a.Name) : String.Empty;
@@ -49,7 +49,7 @@ namespace Utilities
                 .OfType<T>()
                 .ToDictionary(
                     key => key,
-                    val => val.ToString()
+                    val => GetDescription(val as Enum) ?? val.ToString()
                 );
         }
 

@@ -15,8 +15,7 @@ namespace Utilities
         /// <returns></returns>
         public static string GetHeader(string token)
         {
-            string segment = token.Split('.')[0];
-            return DecodeSegment(segment);
+            return DecodeSegment(GetSegment(token, 0));
         }
 
         /// <summary>
@@ -26,8 +25,7 @@ namespace Utilities
         /// <returns></returns>
         public static string GetPayload(string token)
         {
-            string segment = token.Split('.')[1];
-            return DecodeSegment(segment);
+            return DecodeSegment(GetSegment(token, 1));
         }
 
         /// <summary>
@@ -37,8 +35,19 @@ namespace Utilities
         /// <returns></returns>
         public static string GetSignature(string token)
         {
-            string segment = token.Split('.')[2];
-            return DecodeSegment(segment);
+            return DecodeSegment(GetSegment(token, 2));
+        }
+
+        private static string GetSegment(string token, int index)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+                throw new ArgumentException("JWT token is null or empty.", nameof(token));
+
+            string[] parts = token.Split('.');
+            if (parts.Length < 3)
+                throw new ArgumentException("Invalid JWT token format.", nameof(token));
+
+            return parts[index];
         }
 
         /// <summary>
@@ -48,10 +57,10 @@ namespace Utilities
         /// <returns></returns>
         private static string DecodeSegment(string segment)
         {
+            segment = segment.Replace('-', '+').Replace('_', '/');
             segment = Base64Helper.FixLength(segment);
             byte[] data = Convert.FromBase64String(segment);
-            string decodedString = Encoding.UTF8.GetString(data).ToLower();
-            return decodedString;
+            return Encoding.UTF8.GetString(data);
         }
     }
 

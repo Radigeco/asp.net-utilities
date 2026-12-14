@@ -49,11 +49,11 @@ namespace Utilities
         /// <returns></returns>
         public static string Time(DateTime timestamp)
         {
-            double difference = (DateTime.Now - timestamp).TotalSeconds;
-            var periods = new string[8] { "second", "minute", "hour", "day", "week", "month", "years", "decade" };
+            double difference = Math.Max(0, (DateTime.Now - timestamp).TotalSeconds);
+            var periods = new string[8] { "second", "minute", "hour", "day", "week", "month", "year", "decade" };
             var lengths = new double[7] { 60, 60, 24, 7, 4.35, 12, 10 };
             int j = 0;
-            for (j = 0; difference >= lengths[j]; j++)
+            for (j = 0; j < lengths.Length && difference >= lengths[j]; j++)
             {
                 difference /= lengths[j];
             }
