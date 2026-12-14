@@ -16,12 +16,15 @@ namespace Utilities
         public static string GetDeserializedFileName(MultipartFileData fileData)
         {
             var fileName = GetFileName(fileData);
-            return JsonConvert.DeserializeObject(fileName).ToString();
+            if (string.IsNullOrWhiteSpace(fileName))
+                return string.Empty;
+
+            return JsonConvert.DeserializeObject<string>(fileName) ?? fileName.Trim('"');
         }
 
         private static string GetFileName(MultipartFileData fileData)
         {
-            return fileData.Headers.ContentDisposition.FileName;
+            return fileData?.Headers?.ContentDisposition?.FileName;
         }
     }
 }

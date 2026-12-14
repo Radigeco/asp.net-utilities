@@ -16,6 +16,9 @@ namespace Utilities
         /// <param name="name"></param>
         public static void RemoveCookie(HttpRequestBase request, HttpResponseBase response, string name)
         {
+            if (request == null || response == null || string.IsNullOrEmpty(name))
+                return;
+
             if (request.Cookies[name] != null)
             {
 
@@ -34,8 +37,14 @@ namespace Utilities
         /// <param name="response"></param>
         public static void RemoveAllCookies(HttpRequestBase request, HttpResponseBase response)
         {
+            if (request == null || response == null)
+                return;
+
             foreach (var cookieName in request.Cookies.AllKeys)
             {
+                if (string.IsNullOrEmpty(cookieName))
+                    continue;
+
                 var cookie = new HttpCookie(cookieName)
                 {
                     Expires = DateTime.Now.AddDays(-1)

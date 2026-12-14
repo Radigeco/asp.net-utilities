@@ -25,7 +25,7 @@ namespace Utilities
             if (string.IsNullOrEmpty(sortExpression))
                 throw new ArgumentException("sortExpression is null or empty.", nameof(sortExpression));
 
-            var parts = sortExpression.Split(' ');
+            var parts = sortExpression.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             var isDescending = false;
             var tType = typeof(T);
 
@@ -38,7 +38,7 @@ namespace Utilities
                     isDescending = parts[1].ToLower().Contains("esc");
                 }
 
-                PropertyInfo prop = tType.GetProperty(propertyName);
+                PropertyInfo prop = tType.GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
 
                 if (prop == null)
                 {
