@@ -20,7 +20,7 @@ namespace Utilities
             {
                 return DateTime.ParseExact(dateString, format, CultureInfo.InvariantCulture);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return DateTime.MinValue;
             }
